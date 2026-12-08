@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Recommendation Predictor</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%230f766e'/%3E%3Cpath d='M9 20l5-6 4 4 5-8' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="28" height="28"><rect x="2" y="2" width="28" height="28" rx="8" fill="currentColor"/><path d="M9 20l5-6 4 4 5-8" stroke="var(--surface)" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div>
+      <h1>Game Recommendation Predictor</h1>
+      <p class="sub" id="data-label">Loading the model into your browser (about 25 MB, first visit only)…</p>
+    </div>
+  </div>
+  <div class="status" id="status"></div>
+</header>
+
+<div class="demo-banner" id="demo-banner" hidden>
+  <strong>Demo mode: synthetic data.</strong> These models were trained on a small generated dataset to test the pipeline,
+  so the numbers are not real findings. Run the notebook on the Kaggle data and unzip <code>webapp_artifacts.zip</code>
+  into <code>webapp/artifacts/</code> to see the real model.
+</div>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" data-tab="predict" aria-selected="true">Predict</button>
+  <button role="tab" data-tab="recommend">Recommend</button>
+  <button role="tab" data-tab="map">Game map</button>
+  <button role="tab" data-tab="results">Results</button>
+  <button role="tab" data-tab="about">How it works</button>
+</nav>
+
+<main>
+<!-- ============================================================ PREDICT -->
+<section id="tab-predict" class="tab-panel">
+  <div class="grid-2">
+    <div class="card form-card">
+      <div class="seg" role="radiogroup" aria-label="Player type">
+        <button class="seg-btn" data-mode="existing" aria-pressed="true">Existing player</button>
+        <button class="seg-btn" data-mode="new" aria-pressed="false">New player</button>
+      </div>
+      <p class="hint" id="mode-hint"></p>
+
+      <div id="existing-inputs">
+        <label class="lbl">Player</label>
+        <div class="player-pick">
+          <input id="user-input" inputmode="numeric" placeholder="Player ID" aria-label="Player ID">
+          <button class="btn ghost" id="shuffle-users" title="Show other players">Shuffle</button>
+        </div>
+        <div class="chips" id="user-chips"></div>
+        <div id="user-card"></div>
+      </div>
+
+      <div id="new-inputs" hidden>
+        <div class="row-2">
+          <div>
+            <label class="lbl" for="prior-n">Games reviewed before</label>
+            <input type="number" id="prior-n" min="0" value="5">
+          </div>
+          <div>
+            <label class="lbl" for="prior-rec">…of which recommended</label>
+            <input type="number" id="prior-rec" min="0" value="4">
+          </div>
+        </div>
+      </div>
+
+      <label class="lbl" for="game-input">Game</label>
+      <div class="combo">
+        <input id="game-input" placeholder="Search a game by title" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="game-list">
+        <ul id="game-list" class="dropdown" role="listbox" hidden></ul>
+      </div>
+      <div id="game-card"></div>
+
+      <label class="lbl" for="hours-slider">Hours played <span class="muted" id="typical-note"></span></label>
+      <div class="hours">
+        <input type="range" id="hours-slider" min="0" max="1000" value="500" aria-label="Hours played">
+        <input type="number" id="hours-num" min="0" step="0.1" aria-label="Hours played (number)">
+        <button class="btn ghost small" id="hours-reset">Typical</button>
+      </div>
+
+      <button class="btn primary wide" id="predict-btn">Predict</button>
+      <p class="error" id="predict-error" hidden></p>
+    </div>
+
+    <div class="card result-card" id="result">
+      <div class="empty">Pick a player and a game, then press <strong>Predict</strong>.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ RECOMMEND -->
+<section id="tab-recommend" class="tab-panel" hidden>
+  <div class="card">
+    <div class="rec-head">
+      <div>
+        <h2>Top picks for a player</h2>
+        <p class="hint">Two stages: Pearson collaborative filtering proposes games that similar players rated, then the best classifier ranks them at typical playtime.</p>
+      </div>
+      <div class="player-pick">
+        <input id="rec-user-input" inputmode="numeric" placeholder="Player ID" aria-label="Player ID">
+        <button class="btn primary" id="rec-btn">Recommend</button>
+      </div>
+    </div>
+    <div class="chips" id="rec-user-chips"></div>
+  </div>
+  <div class="grid-rec" id="rec-out"></div>
+</section>
+
+<!-- ============================================================ MAP -->
+<section id="tab-map" class="tab-panel" hidden>
+  <div class="grid-map">
+    <div class="card">
+      <h2>Games in feature space</h2>
+      <p class="hint">Each dot is a game, placed by the first two principal components of its price, release year, platforms and tags, and coloured by cluster. Click a dot for details.</p>
+      <div class="map-wrap"><canvas id="map" width="900" height="560" aria-label="Scatter plot of games coloured by cluster"></canvas><div id="map-tip" class="tip" hidden></div></div>
+      <div class="legend" id="map-legend"></div>
+    </div>
+    <div class="card" id="map-detail"><div class="empty">Click a game on the map.</div></div>
+  </div>
+  <div class="card">
+    <h2>Cluster profiles</h2>
+    <div class="table-wrap" id="cluster-table"></div>
+  </div>
+</section>
+
+<!-- ============================================================ RESULTS -->
+<section id="tab-results" class="tab-panel" hidden>
+  <div class="kpis" id="kpis"></div>
+  <div id="result-tables"></div>
+  <div class="card">
+    <h2>Figures from the notebook</h2>
+    <div class="gallery" id="gallery"></div>
+  </div>
+</section>
+
+<!-- ============================================================ ABOUT -->
+<section id="tab-about" class="tab-panel" hidden>
+  <div class="card prose" id="about"></div>
+</section>
+</main>
+
+<dialog id="lightbox"><img alt=""><button class="btn ghost" onclick="this.closest('dialog').close()">Close</button></dialog>
+<script>window.FIG_BASE = "figures/";</script>
+<script src="model.js"></script>
+<script src="local_api.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

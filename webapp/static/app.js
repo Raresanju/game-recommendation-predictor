@@ -7,10 +7,12 @@ const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const pct = (p, d = 0) => (p == null ? "–" : `${(100 * p).toFixed(d)}%`);
 const fmtInt = (n) => (n == null ? "–" : Math.round(n).toLocaleString());
 const fmtHours = (h) => (h == null ? "–" : h < 10 ? `${(+h).toFixed(1)} h` : `${Math.round(h).toLocaleString()} h`);
+const FIG_BASE = window.FIG_BASE ?? "/figures/";
 const PALETTE = ["#4e79a7", "#f28e2b", "#e15759", "#76b7b2", "#59a14f", "#edc948", "#b07aa1", "#ff9da7", "#9c755f", "#7f7f7f", "#1b9e77", "#d95f02"];
 const clColor = (c) => (c < 0 ? "#9aa29f" : PALETTE[c % PALETTE.length]);
 
 async function api(path, body) {
+  if (window.LocalAPI) return window.LocalAPI.handle(path, body);   // static hosting: models run in the browser
   const res = await fetch(path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {});
   if (!res.ok) {
     let msg = `${res.status} ${res.statusText}`;
@@ -45,6 +47,7 @@ function renderHeader(m) {
     `<span class="pill ${p.passed ? "" : "bad"}" title="Features and scores recomputed by the web app vs. the notebook"><span class="dot"></span>Parity check ${p.passed ? "passed" : "failed"}</span>`,
     `<span class="pill"><span class="dot"></span>${fmtInt(m.counts.core_users)} players · ${fmtInt(m.counts.core_games)} games</span>`,
   ];
+  if (m.static) pills.splice(1, 0, `<span class="pill" title="The trained models run in this page with JavaScript; no server is involved"><span class="dot"></span>Runs in your browser</span>`);
   if (m.version_warning) pills.push(`<span class="pill warn" title="${esc(m.version_warning)}"><span class="dot"></span>scikit-learn version differs</span>`);
   $("#status").innerHTML = pills.join("");
 }
@@ -413,7 +416,7 @@ async function initResults() {
   const rest = Object.keys(res).filter((k) => !shown.has(k));
   if (rest.length) html += `<div class="card"><details class="more"><summary>More tables (${rest.length})</summary>${rest.map((k) => `<h3>${esc(prettyCol(k))}</h3>${tableHtml(res[k])}`).join("")}</details></div>`;
   $("#result-tables").innerHTML = html;
-  $("#gallery").innerHTML = (m.figures || []).map((f) => { const n = f.replace(/\.png$/, ""); return `<figure data-src="/figures/${encodeURIComponent(f)}"><img loading="lazy" src="/figures/${encodeURIComponent(f)}" alt="${esc(FIG_CAPTIONS[n] || n)}"><figcaption>${esc(FIG_CAPTIONS[n] || n)}</figcaption></figure>`; }).join("") || `<p class="hint">No figures exported.</p>`;
+  $("#gallery").innerHTML = (m.figures || []).map((f) => { const n = f.replace(/\.png$/, ""); return `<figure data-src="${FIG_BASE}${encodeURIComponent(f)}"><img loading="lazy" src="${FIG_BASE}${encodeURIComponent(f)}" alt="${esc(FIG_CAPTIONS[n] || n)}"><figcaption>${esc(FIG_CAPTIONS[n] || n)}</figcaption></figure>`; }).join("") || `<p class="hint">No figures exported.</p>`;
   $$("#gallery figure").forEach((f) => f.addEventListener("click", () => { const d = $("#lightbox"); $("img", d).src = f.dataset.src; d.showModal(); }));
 }
 
@@ -445,7 +448,9 @@ function initAbout() {
     </ul>
     <h2>Build info</h2>
     <p>Artifacts: <code>${esc(m.artifacts)}</code>, exported ${esc(m.created)} · trained with scikit-learn ${esc(m.versions["scikit-learn"])}, running ${esc(m.sklearn_installed)} · data: ${esc(m.data_label)}.</p>
-    <p>The JSON API is documented at <a href="/docs">/docs</a>.</p>`;
+    ${m.static
+      ? `<p>This copy runs entirely in your browser: the notebook's trained parameters are downloaded once and the same formulas run in JavaScript. The parity check above compares this page's results with the notebook's (on ${ep.rows} existing-player rows).</p>`
+      : `<p>The JSON API is documented at <a href="/docs">/docs</a>.</p>`}`;
 }
 
 /* ------------------------------------------------------------------ boot */

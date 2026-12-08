@@ -1,0 +1,299 @@
+{
+ "data_label": "Kaggle: Game Recommendations on Steam",
+ "created": "2026-12-01T20:51:09",
+ "versions": {
+  "scikit-learn": "1.8.0",
+  "numpy": "2.4.6",
+  "pandas": "2.2.3",
+  "polars": "1.35.2"
+ },
+ "config": {
+  "WORK_DIR": "/content/steam_work",
+  "DATA_LABEL": "Kaggle: Game Recommendations on Steam",
+  "CHUNK_ROWS": 2000000,
+  "TEST_FRACTION_BY_TIME": 0.1,
+  "TRAIN_FRACTION_BY_TIME": 0.1,
+  "MIN_USER_REVIEWS": 10,
+  "MIN_HIST_REVIEWS": 5,
+  "MIN_GAME_REVIEWS": 20,
+  "MAX_CORE_USERS": 40000,
+  "TRAIN_PER_USER": 3,
+  "TEST_PER_USER": 2,
+  "GAME_PRIOR_STRENGTH": 10,
+  "USER_PRIOR_STRENGTH": 2,
+  "TOP_TAGS": 40,
+  "PCA_DIMS": 15,
+  "K_RANGE": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "K_FINAL": 8,
+  "CLUSTER_SAMPLE": 3000,
+  "CURE_GRID_SAMPLE": 1500,
+  "BRIDGE_METHOD": "kmeans",
+  "CF_BLOCK": 256,
+  "CF_MAX_K": 100,
+  "CF_K": 50,
+  "MIN_OVERLAP": 3,
+  "SHRINK": 10,
+  "KNN_TRAIN_MAX": 30000,
+  "SVM_TRAIN_MAX": 15000,
+  "EVAL_MAX": 30000,
+  "STREAM_BATCH": 500000,
+  "STREAM_MAX_ROWS": null,
+  "STREAM_TEST_SAMPLE": 200000,
+  "STREAM_EVAL_SAMPLE": 50000,
+  "STREAM_EVAL_EVERY": 4,
+  "RBF_COMPONENTS": 200,
+  "EXPORT_WEBAPP": true
+ },
+ "periods": {
+  "train_from": "2022-02-16",
+  "test_from": "2022-08-13"
+ },
+ "global_rate_history": 0.8607015751852898,
+ "global_rate_stream": 0.859094624925618,
+ "game_prior_strength": 10,
+ "user_prior_strength": 2,
+ "cf": {
+  "k": 50,
+  "k_select": 100,
+  "min_overlap": 3,
+  "shrink": 10
+ },
+ "n_clusters": 8,
+ "bridge_method": "kmeans",
+ "medians": {
+  "log_price": 1.7900914121273581,
+  "release_year": 2019.0
+ },
+ "best_core_model": "SVM (RBF)",
+ "best_new_model": "RBF SVM (random features)",
+ "counts": {
+  "reviews": 41154794,
+  "users": 13781059,
+  "games": 37610,
+  "core_users": 28998,
+  "core_games": 3992,
+  "streamed_rows": 37036827
+ },
+ "cluster_profiles": {
+  "columns": [
+   "cluster",
+   "games",
+   "avg_price_$",
+   "store_positive_%",
+   "avg_release_year",
+   "signature_tags",
+   "history_reviews",
+   "recommend_rate",
+   "median_hours"
+  ],
+  "rows": [
+   [
+    0,
+    527,
+    11.878671726755218,
+    83.19354838709677,
+    2010.6812144212524,
+    "Shooter, Sci-fi, Open World, Multiplayer, Action",
+    67185,
+    0.8642405298801816,
+    14.100000381469727
+   ],
+   [
+    1,
+    467,
+    26.443319057815852,
+    84.02141327623127,
+    2019.1049250535332,
+    "Simulation, Strategy, Multiplayer, Singleplayer, Action",
+    127090,
+    0.8358958218585254,
+    39.599998474121094
+   ],
+   [
+    2,
+    893,
+    14.718387458006722,
+    87.14221724524077,
+    2015.5744680851064,
+    "Pixel Graphics, 2D, Puzzle, Difficult, Indie",
+    134109,
+    0.8852276879254934,
+    17.799999237060547
+   ],
+   [
+    3,
+    274,
+    0.18072992700729926,
+    84.04014598540147,
+    2016.7664233576643,
+    "Free to Play, Casual, Funny, 2D, Indie",
+    37386,
+    0.8236505643823891,
+    12.800000190734863
+   ],
+   [
+    4,
+    1,
+    34.989999999999995,
+    93.0,
+    2010.0,
+    "3D",
+    147,
+    0.9115646258503401,
+    14.5
+   ],
+   [
+    5,
+    833,
+    21.874921968787522,
+    82.81872749099641,
+    2018.0516206482594,
+    "Violent, Anime, Female Protagonist, Open World, Story Rich",
+    78498,
+    0.8221738133455629,
+    15.899999618530273
+   ],
+   [
+    6,
+    402,
+    14.136666666666668,
+    86.96268656716418,
+    2017.0771144278608,
+    "Puzzle, 2D, Casual, Indie, Atmospheric",
+    49985,
+    0.8671401420426128,
+    15.800000190734863
+   ],
+   [
+    7,
+    595,
+    0.7144033613445379,
+    80.2252100840336,
+    2017.6201680672268,
+    "Free to Play, Casual, Shooter, First-Person, Multiplayer",
+    54931,
+    0.7544373850831042,
+    9.0
+   ]
+  ]
+ },
+ "core_metrics": {
+  "columns": [
+   "model",
+   "accuracy",
+   "balanced_acc",
+   "F1_macro",
+   "ROC_AUC"
+  ],
+  "rows": [
+   [
+    "KNN (k=25)",
+    0.8546862502726678,
+    0.6403211864527172,
+    0.672675249650607,
+    0.821141994252637
+   ],
+   [
+    "Perceptron",
+    0.6366247364211445,
+    0.6532460416303161,
+    0.5684737529210303,
+    0.7125869726681526
+   ],
+   [
+    "SVM (RBF)",
+    0.7865193048789355,
+    0.7665272839466148,
+    0.7043004644955836,
+    0.8405868899801441
+   ]
+  ]
+ },
+ "new_metrics": {
+  "columns": [
+   "model",
+   "accuracy",
+   "balanced_acc",
+   "F1_macro",
+   "ROC_AUC"
+  ],
+  "rows": [
+   [
+    "Perceptron",
+    0.697,
+    0.699,
+    0.6054,
+    0.7587
+   ],
+   [
+    "Linear SVM (SGD hinge)",
+    0.7359,
+    0.743,
+    0.6455,
+    0.8208
+   ],
+   [
+    "RBF SVM (random features)",
+    0.7308,
+    0.7601,
+    0.6481,
+    0.8234
+   ],
+   [
+    "Majority class",
+    0.8467,
+    0.5,
+    0.4585,
+    0.5
+   ]
+  ]
+ },
+ "auc_gain": {
+  "columns": [
+   "model",
+   "base",
+   "+clusters",
+   "+CF",
+   "all",
+   "gain_all_vs_base"
+  ],
+  "rows": [
+   [
+    "KNN (k=25)",
+    0.8238,
+    0.8232,
+    0.8243,
+    0.8211,
+    -0.0027
+   ],
+   [
+    "Perceptron",
+    0.6146,
+    0.7436,
+    0.6737,
+    0.7126,
+    0.098
+   ],
+   [
+    "SVM (RBF)",
+    0.8379,
+    0.8425,
+    0.8363,
+    0.8406,
+    0.0027
+   ]
+  ]
+ }
+}

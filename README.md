@@ -1,6 +1,6 @@
 # Steam Big Data Project: Predicting Game Recommendations
 
-[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Raresanju/game-recommendation-predictor)
+**Live demo: https://raresanju.github.io/game-recommendation-predictor/** (runs entirely in your browser; the first visit downloads about 35 MB of model data)
 
 Can we predict whether a Steam player will recommend a game, and do *similar games* (clustering) and *similar players* (collaborative filtering) improve that prediction? This project answers that on **41,154,794 reviews** from the Kaggle dataset [Game Recommendations on Steam](https://www.kaggle.com/datasets/antonkozyriev/game-recommendations-on-steam), then serves the trained models in a live web app.
 
@@ -249,7 +249,8 @@ Then open **http://127.0.0.1:8000**. The script creates `.venv` the first time i
 | Only you | `./run_webapp.sh`, then open http://127.0.0.1:8000 |
 | Anyone on the same Wi-Fi | `HOST=0.0.0.0 ./run_webapp.sh`; the script prints `http://<your IP>:8000` to share |
 | Anyone on the internet, temporarily | Keep the app running and run `cloudflared tunnel --url http://localhost:8000` (`brew install cloudflared`) |
-| Anyone on the internet, permanently | Click **Deploy to Render** at the top of this page (free plan; it uses `render.yaml` and the `Dockerfile`) |
+| Anyone on the internet, permanently, free | **GitHub Pages** (the live demo above): `.venv/bin/python tools/build_static_site.py` exports the models to `docs/`, where the same page runs them in JavaScript. Commit and push `docs/` to update the site. |
+| A server version online | [Deploy to Render](https://render.com/deploy?repo=https://github.com/Raresanju/game-recommendation-predictor) (free plan; uses `render.yaml` and the `Dockerfile`) |
 
 ### 4. Smoke-test the whole pipeline without the real data (optional)
 
@@ -280,7 +281,8 @@ webapp/
   static/                     the web page (HTML, CSS, JS; no build step)
   artifacts/                  the trained models + result tables + figures (from the notebook)
   demo_artifacts/             a small synthetic model used when artifacts/ is empty
-docs/screenshots/             screenshots of the web app
+docs/                         the GitHub Pages site (built by tools/build_static_site.py) + screenshots
+tools/build_static_site.py    exports the models for the in-browser version (webapp/static/model.js)
 tools/make_synthetic_data.py  synthetic data in the Kaggle layout, for testing
 run_webapp.sh                 start the app locally
 Dockerfile, render.yaml       hosting
