@@ -1,0 +1,297 @@
+{
+ "data_label": "SYNTHETIC test data (not real results)",
+ "created": "2026-12-01T15:02:09",
+ "versions": {
+  "scikit-learn": "1.8.0",
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "polars": "2.2.0"
+ },
+ "config": {
+  "WORK_DIR": "steam_work",
+  "DATA_LABEL": "SYNTHETIC test data (not real results)",
+  "CHUNK_ROWS": 100000,
+  "TEST_FRACTION_BY_TIME": 0.1,
+  "TRAIN_FRACTION_BY_TIME": 0.1,
+  "MIN_USER_REVIEWS": 10,
+  "MIN_HIST_REVIEWS": 5,
+  "MIN_GAME_REVIEWS": 10,
+  "MAX_CORE_USERS": 3000,
+  "TRAIN_PER_USER": 3,
+  "TEST_PER_USER": 2,
+  "GAME_PRIOR_STRENGTH": 10,
+  "USER_PRIOR_STRENGTH": 2,
+  "TOP_TAGS": 40,
+  "PCA_DIMS": 15,
+  "K_RANGE": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "K_FINAL": 8,
+  "CLUSTER_SAMPLE": 800,
+  "CURE_GRID_SAMPLE": 300,
+  "BRIDGE_METHOD": "kmeans",
+  "CF_BLOCK": 256,
+  "CF_MAX_K": 100,
+  "CF_K": 50,
+  "MIN_OVERLAP": 3,
+  "SHRINK": 10,
+  "KNN_TRAIN_MAX": 5000,
+  "SVM_TRAIN_MAX": 3000,
+  "EVAL_MAX": 5000,
+  "STREAM_BATCH": 50000,
+  "STREAM_MAX_ROWS": null,
+  "STREAM_TEST_SAMPLE": 20000,
+  "STREAM_EVAL_SAMPLE": 5000,
+  "STREAM_EVAL_EVERY": 1,
+  "RBF_COMPONENTS": 200,
+  "EXPORT_WEBAPP": true
+ },
+ "periods": {
+  "train_from": "2021-11-06",
+  "test_from": "2022-06-16"
+ },
+ "global_rate_history": 0.7109033198936261,
+ "global_rate_stream": 0.7109710946696839,
+ "game_prior_strength": 10,
+ "user_prior_strength": 2,
+ "cf": {
+  "k": 50,
+  "k_select": 100,
+  "min_overlap": 3,
+  "shrink": 10
+ },
+ "n_clusters": 8,
+ "bridge_method": "kmeans",
+ "medians": {
+  "log_price": 2.7697718177944948,
+  "release_year": 2015.0
+ },
+ "best_core_model": "SVM (RBF)",
+ "best_new_model": "RBF SVM (random features)",
+ "counts": {
+  "reviews": 364405,
+  "users": 40000,
+  "games": 2495,
+  "core_users": 2554,
+  "core_games": 810,
+  "streamed_rows": 327898
+ },
+ "cluster_profiles": {
+  "columns": [
+   "cluster",
+   "games",
+   "avg_price_$",
+   "store_positive_%",
+   "avg_release_year",
+   "signature_tags",
+   "history_reviews",
+   "recommend_rate",
+   "median_hours"
+  ],
+  "rows": [
+   [
+    0,
+    73,
+    0.24479452054794523,
+    72.6027397260274,
+    2015.3013698630136,
+    "Indie, Early Access, Colorful, Free to Play, Singleplayer",
+    2272,
+    0.7372359154929577,
+    14.199999809265137
+   ],
+   [
+    1,
+    137,
+    20.896715328467156,
+    72.53284671532847,
+    2014.890510948905,
+    "Great Soundtrack, Co-op, Multiplayer, Singleplayer, Early Access",
+    7545,
+    0.7231278992710404,
+    13.600000381469727
+   ],
+   [
+    2,
+    67,
+    21.98149253731343,
+    71.6268656716418,
+    2018.402985074627,
+    "Funny, Singleplayer, Sci-fi, Colorful, Adventure",
+    2499,
+    0.7102841136454582,
+    14.100000381469727
+   ],
+   [
+    3,
+    76,
+    17.40671052631579,
+    72.01315789473685,
+    2010.75,
+    "Singleplayer, Anime, Colorful, Funny, Multiplayer",
+    2691,
+    0.7294685990338164,
+    13.199999809265137
+   ],
+   [
+    4,
+    152,
+    20.67309210526316,
+    71.25,
+    2018.782894736842,
+    "Sci-fi, Funny, Indie, Great Soundtrack, Adventure",
+    6883,
+    0.6738340839750109,
+    11.300000190734863
+   ],
+   [
+    5,
+    87,
+    10.41896551724138,
+    71.02298850574712,
+    2012.4137931034484,
+    "Free to Play, Co-op, Funny, Great Soundtrack, Anime",
+    3559,
+    0.7451531329025007,
+    14.0
+   ],
+   [
+    6,
+    147,
+    20.576802721088434,
+    71.76190476190474,
+    2011.3469387755101,
+    "Early Access, Free to Play, Multiplayer, Colorful, Anime",
+    7277,
+    0.7013879345884293,
+    12.800000190734863
+   ],
+   [
+    7,
+    71,
+    14.609295774647887,
+    70.12676056338029,
+    2018.9295774647887,
+    "Free to Play, Multiplayer, Adventure, Anime, Co-op",
+    3009,
+    0.7058823529411765,
+    12.600000381469727
+   ]
+  ]
+ },
+ "core_metrics": {
+  "columns": [
+   "model",
+   "accuracy",
+   "balanced_acc",
+   "F1_macro",
+   "ROC_AUC"
+  ],
+  "rows": [
+   [
+    "KNN (k=25)",
+    0.7318081587651599,
+    0.5876016362883407,
+    0.5855957702651415,
+    0.739612946762455
+   ],
+   [
+    "Perceptron",
+    0.6863285556780595,
+    0.6476998921236444,
+    0.6402844502064023,
+    0.7263089234143321
+   ],
+   [
+    "SVM (RBF)",
+    0.7039691289966924,
+    0.690986052427109,
+    0.6720406431803491,
+    0.7567022776200011
+   ]
+  ]
+ },
+ "new_metrics": {
+  "columns": [
+   "model",
+   "accuracy",
+   "balanced_acc",
+   "F1_macro",
+   "ROC_AUC"
+  ],
+  "rows": [
+   [
+    "Perceptron",
+    0.5872,
+    0.6283,
+    0.5759,
+    0.6696
+   ],
+   [
+    "Linear SVM (SGD hinge)",
+    0.6042,
+    0.6466,
+    0.5927,
+    0.6941
+   ],
+   [
+    "RBF SVM (random features)",
+    0.4592,
+    0.6012,
+    0.4548,
+    0.7494
+   ],
+   [
+    "Majority class",
+    0.7084,
+    0.5,
+    0.4147,
+    0.5
+   ]
+  ]
+ },
+ "auc_gain": {
+  "columns": [
+   "model",
+   "base",
+   "+clusters",
+   "+CF",
+   "all",
+   "gain_all_vs_base"
+  ],
+  "rows": [
+   [
+    "KNN (k=25)",
+    0.7606,
+    0.7447,
+    0.7579,
+    0.7396,
+    -0.0209
+   ],
+   [
+    "Perceptron",
+    0.6836,
+    0.7004,
+    0.6794,
+    0.7263,
+    0.0427
+   ],
+   [
+    "SVM (RBF)",
+    0.7624,
+    0.7558,
+    0.762,
+    0.7567,
+    -0.0057
+   ]
+  ]
+ }
+}

@@ -1,0 +1,7 @@
+.venv
+backup
+steam_work
+tools
+**/__pycache__
+*.ipynb
+*.zip

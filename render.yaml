@@ -1,0 +1,10 @@
+# Render Blueprint: deploys the web app from the Dockerfile on Render's free plan.
+# Render -> New -> Blueprint -> pick this repository.
+services:
+  - type: web
+    name: game-recommendation-predictor
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
