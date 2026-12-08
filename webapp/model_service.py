@@ -296,17 +296,29 @@ class ModelService:
             "in_cf": bool(g["in_cf"]),
         }
 
+    def _cluster_names(self):
+        """Short, unique cluster names from each cluster's signature tags."""
+        prof = self.meta["cluster_profiles"]
+        tags = {}
+        for pos, row in enumerate(prof["rows"]):
+            r = dict(zip(prof["columns"], row))
+            tags[int(r.get("cluster", pos))] = [t.strip() for t in (r.get("signature_tags") or "").split(",") if t.strip()]
+        names = {c: " / ".join(t[:2]) if t else f"Cluster {c}" for c, t in tags.items()}
+        for c, name in names.items():
+            clash = [d for d, n in names.items() if n == name and d != c]
+            if clash and len(tags[c]) > 1:
+                others = {t for d in clash for t in tags[d]}
+                unique = next((t for t in tags[c][1:] if t not in others), None)
+                if unique:
+                    names[c] = f"{tags[c][0]} / {unique}"
+        return names
+
     def cluster_name(self, c):
         if c < 0:
             return "unclustered"
-        prof = self.meta["cluster_profiles"]
-        cols = prof["columns"]
-        for pos, row in enumerate(prof["rows"]):
-            r = dict(zip(cols, row))
-            if int(r.get("cluster", pos)) == c:
-                tags = [t.strip() for t in (r.get("signature_tags") or "").split(",") if t.strip()]
-                return " / ".join(tags[:2]) if tags else f"Cluster {c}"
-        return f"Cluster {c}"
+        if not hasattr(self, "_names"):
+            self._names = self._cluster_names()
+        return self._names.get(c, f"Cluster {c}")
 
     def search_games(self, q, limit=12):
         q = (q or "").strip().lower()
