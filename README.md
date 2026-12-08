@@ -1,5 +1,7 @@
 # Steam Big Data Project: Predicting Game Recommendations
 
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Raresanju/game-recommendation-predictor)
+
 Can we predict whether a Steam player will recommend a game, and do *similar games* (clustering) and *similar players* (collaborative filtering) improve the prediction?
 
 The project has two parts:
